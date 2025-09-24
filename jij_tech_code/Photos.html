@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Placed Students - JIJ TECHNOLOGIES</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* Base Styles */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafd; /* Lighter background for freshness */
+      color: #2c3e50; /* Darker text for readability */
+      margin: 0;
+      padding-top: 0; /* Header handles top padding */
+    }
+
+    /* Header Styles */
+    header {
+      background: linear-gradient(90deg, #00b4d8, #03045e); /* Deeper blue gradient */
+      color: #fff;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      border-bottom: 5px solid #62abfa;
+    }
+
+    header h1 {
+      font-size: 3rem; /* Slightly larger title */
+      margin: 0 0 0.8rem 0;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav a {
+      color: #e0f2f7;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 8px 15px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #0056b3;
+      background-color: #f0f0f0;
+      transform: translateY(-2px);
+    }
+
+    /* Page Title */
+    h1.page-title {
+      text-align: center;
+      margin: 60px auto 50px auto;
+      color: #3d4146;
+      font-size: 3.5rem; /* Larger, more impactful title */
+      font-weight: 700;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Gallery Grid - New Design */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive columns */
+      gap: 40px; /* Increased gap */
+      max-width: 1200px;
+      margin: 0 auto 80px auto; /* More bottom margin */
+      padding: 0 25px;
+    }
+
+    .photo-card {
+      background-color: #ffffff;
+      border-radius: 25px; /* Slightly softer corners */
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .photo-card img {
+      width: 180px; /* Circular image size */
+      height: 200px;
+      object-fit: cover;
+      border-radius: 80%; /* Make image circular */
+      border: 6px solid #5a6a7b; /* Blue border around image */
+      margin-bottom: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: border-color 0.3s ease;
+    }
+
+    .photo-card:hover img {
+      border-color: #0056b3; /* Darker blue on hover */
+    }
+
+    .photo-caption {
+      font-weight: 700;
+      font-size: 1.6rem; /* Larger name */
+      color: #2c3e50;
+      margin-bottom: 8px;
+    }
+
+    .photo-placement {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .photo-order {
+      font-size: 0.9rem;
+      color: #888;
+      background-color: #e0f2f7;
+      padding: 5px 10px;
+      border-radius: 20px;
+      position: absolute; /* Position order tag */
+      top: 20px;
+      right: 20px;
+    }
+
+    /* Footer Styles */
+    .site-footer {
+      background: linear-gradient(90deg, #00b4d8, #03045e); /* Deeper blue gradient */
+      color: #e0f2f7;
+      padding: 50px 20px 25px;
+      font-weight: 500;
+      font-size: 15px;
+      margin-top: 80px;
+      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 35px;
+    }
+
+    .footer-box {
+      flex: 1 1 250px; /* Adjusted flex basis */
+      min-width: 220px;
+    }
+
+    .footer-box h3 {
+      margin-top: 0;
+      margin-bottom: 18px;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: #ffffff;
+    }
+
+    .footer-box p,
+    .footer-box a {
+      color: #c9e6f3;
+      text-decoration: none;
+      line-height: 1.8;
+      font-size: 14.5px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .footer-social .social-icons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-top: 15px;
+    }
+
+    .footer-social img {
+      width: 32px; /* Slightly larger icons */
+      height: 32px;
+      filter: brightness(0) invert(1);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .footer-social img:hover {
+      transform: scale(1.25);
+      opacity: 0.8;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 55px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 25px;
+      font-size: 14px;
+      color: #c9e6f3;
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 992px) {
+      .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+      header h1 {
+        font-size: 2.5rem;
+      }
+      nav a {
+        margin: 0 12px;
+        font-size: 1rem;
+      }
+      h1.page-title {
+        font-size: 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      nav a {
+        flex-grow: 1;
+        max-width: fit-content;
+      }
+      .gallery {
+        grid-template-columns: 1fr; /* Single column on smaller mobiles */
+        padding: 0 15px;
+      }
+      .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .footer-box {
+        min-width: 100%;
+        margin-bottom: 20px;
+      }
+      .footer-social .social-icons {
+        justify-content: center;
+      }
+      h1.page-title {
+        font-size: 2.5rem;
+        margin: 40px auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 1rem 1rem;
+      }
+      header h1 {
+        font-size: 2rem;
+      }
+      nav a {
+        font-size: 0.9rem;
+        margin: 0 8px;
+        padding: 6px 10px;
+      }
+      .photo-card {
+        padding: 25px 15px;
+      }
+      .photo-card img {
+        width: 120px;
+        height: 120px;
+      }
+      .photo-caption {
+        font-size: 1.4rem;
+      }
+      .photo-placement {
+        font-size: 1rem;
+      }
+      .photo-order {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+        top: 15px;
+        right: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>JIJ TECHNOLOGIES</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="reviews.html">Student Review</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">About</a>
+      <a href="placement.html">Placement</a>
+      <a href="photos.html">Images</a>
+    </nav>
+  </header>
+
+  <h1 class="page-title">Our Placed Students</h1>
+
+  <section class="gallery">
+    <div class="photo-card" data-aos="fade-up">
+      <img src="apsara.jpg" alt="apsara" />
+      <div class="photo-caption">apsara</div>
+      <div class="photo-placement">Placed as Software Engineer</div>
+
+    </div>
+    <div class="photo-card" data-aos="fade-up">
+      <img src="kaviya.jpg" alt="kaviya" />
+      <div class="photo-caption">kaviya</div>
+      <div class="photo-placement">Placed as Data Scientist</div>
+     
+    </div>
+    <div class="photo-card" data-aos="fade-up">
+      <img src="loshitha.jpg" alt="Loshitha" />
+      <div class="photo-caption">Loshitha</div>
+      <div class="photo-placement">Placed as DevOps Engineer</div>
+     
+    </div>
+    <div class="photo-card" data-aos="fade-up">
+      <img src="meena.jpg" alt="meena" />
+      <div class="photo-caption">meena</div>
+      <div class="photo-placement">Placed as Full Stack Developer</div>
+     
+    </div>
+    <div class="photo-card" data-aos="fade-up">
+      <img src="minodheeran.jpg" alt="Vinith" />
+      <div class="photo-caption">minodheeran</div>
+      <div class="photo-placement">Placed as Cloud Architect</div>
+    
+    </div>
+    <div class="photo-card" data-aos="fade-up">
+      <img src="navya.jpg" alt="Madesh" />
+      <div class="photo-caption">navya</div>
+      <div class="photo-placement">Placed as AI/ML Engineer</div>
+    </div>
+    <div class="photo-card" data-aos="fade-up">
+      <img src="pradeep.jpg" alt="Neeraja" />
+      <div class="photo-caption">pradeep</div>
+      <div class="photo-placement">Placed as UI/UX Designer</div>
+     
+    </div>
+    <div class="photo-card" data-aos="fade-up">
+      <img src="Santhosh.jpg" alt="Sanjana" />
+      <div class="photo-caption">Santhosh</div>
+      <div class="photo-placement">Placed as Backend Developer</div>
+      
+    </div>
+    <div class="photo-card" data-aos="fade-up">
+      <img src="sarathi.jpg" alt="Loshitha" />
+      <div class="photo-caption">sarathi</div>
+      <div class="photo-placement">Placed as QA Engineer</div>
+      
+    </div>
+    <div class="photo-card" data-aos="fade-up">
+      <img src="sasikumar.jpg" alt="Keerthi" />
+      <div class="photo-caption">sasikumar</div>
+      <div class="photo-placement">Placed as Cybersecurity Analyst</div>
+      
+    </div>
+    <div class="photo-card" data-aos="fade-up">
+      <img src="selvam.jpg" alt="Vinith" />
+      <div class="photo-caption">selvam</div>
+      <div class="photo-placement">Placed as Network Engineer</div>
+
+    </div>
+    <div class="photo-card" data-aos="fade-up">
+      <img src="vicky.jpg" alt="Madesh" />
+      <div class="photo-caption">vicky</div>
+      <div class="photo-placement">Placed as Database Administrator</div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-box footer-about">
+        <h3>About JIJ Technologies</h3>
+        <p>JIJ Technologies offers in-demand tech courses like Java Full Stack, Data Science, DevOps, and more. Bridging the gap between learning and employment.</p>
+      </div>
+      <div class="footer-box footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="reviews.html">Student Review</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="placement.html">Placement</a></li>
+          <li><a href="photos.html">Images</a></li>
+        </ul>
+      </div>
+      <div class="footer-box footer-contact">
+        <h3>Contact Us</h3>
+        <p>Email: <a href="mailto:contact@jijtechnologies.com">contact@jijtechnologies.com</a></p>
+        <p>Phone: +91 86678 73893</p>
+        <p>88/E, First Floor, The S Tower, West Main Road, Mettur Dam</p>
+      </div>
+      <div class="footer-box footer-social">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"></a>
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733635.png" alt="YouTube"></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 JIJ TECHNOLOGIES. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      easing: 'ease-in-out'
+    });
+  </script>
+
+</body>
+</html>
